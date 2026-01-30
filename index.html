@@ -2,279 +2,143 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pour Lana 💖</title>
 
 <style>
-:root{
-  --pink:#ff4d88;
-  --bg1:#ffe6f0;
-  --bg2:#ffb3d9;
-}
-
-/* ---------- GLOBAL / MOBILE FIRST ---------- */
-*{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
-
 body{
   margin:0;
-  min-height:100svh;
-  display:grid;
-  place-items:center;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial, sans-serif;
+  background:#ffe6f0;
 }
-
-/* nom toujours visible */
-.name{
-  position:fixed;
-  top:12px;
-  left:50%;
-  transform:translateX(-50%);
-  font-weight:800;
-  font-size:14px;
-  color:#c1004f;
-  z-index:1000;
-}
-.dark .name{color:#ff4d4d}
-
 .hidden{display:none}
-
-/* ---------- CARD ---------- */
 .card{
-  width:92vw;
-  max-width:520px;
+  width:90%;
+  max-width:400px;
   background:white;
-  border-radius:22px;
-  padding:24px 20px;
+  border-radius:20px;
+  padding:24px;
   text-align:center;
-  box-shadow:0 18px 45px rgba(0,0,0,.15);
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
 }
-
-h1,h2{margin:0 0 12px}
-p{margin:0 0 16px;color:#444}
-
-/* ---------- BUTTONS (tactile friendly) ---------- */
 button{
+  margin-top:16px;
+  padding:14px 24px;
+  font-size:16px;
   border:none;
-  border-radius:999px;
-  padding:16px 24px;
-  font-size:17px;
-  font-weight:800;
+  border-radius:12px;
   cursor:pointer;
-  min-width:140px;
 }
-
-#yesBtn{
-  background:var(--pink);
+.yes{background:#ff4d88;color:white}
+.no{background:#eee;margin-left:8px}
+video{width:100%;border-radius:14px;margin-top:12px}
+.final{
+  position:fixed;
+  inset:0;
+  background:url('final.jpg') center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   color:white;
-  transition:transform .18s ease;
 }
-
-#noBtn{
-  background:#eee;
-  margin-left:10px;
+.final::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.6);
 }
-
-/* ---------- ENVELOPPE ---------- */
-.envelope{
-  font-size:82px;
-  cursor:pointer;
-  animation:float 1.4s ease-in-out infinite;
-}
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-}
-
-/* ---------- DARK / HACK ---------- */
-.dark{
-  background:#070707;
-  color:#ff4d4d;
-  border:1px solid rgba(255,77,77,.3);
-}
-.dark p{color:#ffb3b3}
-
-.glitch{
-  animation:shake .15s infinite;
-  text-shadow:2px 0 red,-2px 0 white;
-}
-@keyframes shake{
-  0%{transform:translate(0)}
-  50%{transform:translate(1px,-1px)}
-  100%{transform:translate(0)}
-}
-
-.progress-box{
-  background:#222;
-  border-radius:999px;
-  overflow:hidden;
-  margin-top:18px;
-}
-.progress{
-  height:18px;
-  width:0%;
-  background:#ff4d4d;
-  transition:width .25s;
+.final p{
+  position:relative;
+  font-size:22px;
+  font-weight:bold;
+  text-align:center;
 }
 </style>
 </head>
 
 <body>
 
-<div class="name">Pour Lana Bonnaud Gauthier 💖</div>
-
-<!-- PAGE 0 : ENVELOPPE -->
-<div class="card" id="pageEnvelope">
-  <div class="envelope" id="envelopeBtn">💌</div>
-  <p><strong>Clique sur l’enveloppe s’il te plaît</strong></p>
+<div class="card" id="p0">
+  <div style="font-size:70px;cursor:pointer" id="open">💌</div>
+  <p>Clique pour ouvrir</p>
 </div>
 
-<!-- PAGE 1 : LETTRE -->
-<div class="card hidden" id="pageLetter">
-  <h2>Ma lettre pour toi 💕</h2>
-  <p>
-    Depuis que tu es dans ma vie,<br>
-    tout est plus beau.<br>
-    Tu me fais sourire chaque jour.
-  </p>
-  <button id="goQuestionBtn">Continuer 💖</button>
+<div class="card hidden" id="p1">
+  <h2>Juste nous deux</h2>
+  <p>J’avais envie de te dire quelque chose…</p>
+  <button id="toVideo">Continuer</button>
 </div>
 
-<!-- PAGE 2 : QUESTION -->
-<div class="card hidden" id="pageQuestion">
-  <h1>Veux-tu être ma Valentine ? 💘</h1>
-  <p id="wordText"></p>
-  <button id="yesBtn">Oui 💕</button>
-  <button id="noBtn">Non 😔</button>
+<div class="card hidden" id="p2">
+  <h2>Ce souvenir</h2>
+  <video id="vid" muted playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <button id="toQuestion">Encore une chose…</button>
 </div>
 
-<!-- PAGE 3 : ALERTE -->
-<div class="card dark hidden" id="pageAlert">
-  <h1 class="glitch">⚠ ALERTE SYSTÈME</h1>
-  <p class="glitch">Accès au cœur détecté…</p>
+<div class="card hidden" id="p3">
+  <h2>Veux-tu être ma Valentine ? 💘</h2>
+  <p id="txt"></p>
+  <button class="yes" id="yes">Oui 💕</button>
+  <button class="no" id="no">Non 😔</button>
 </div>
 
-<!-- PAGE 4 : HACK -->
-<div class="card dark hidden" id="pageHack">
-  <h1>😈</h1>
-  <p>Je suis en train de te hacker…</p>
-  <div class="progress-box">
-    <div class="progress" id="progressBar"></div>
-  </div>
+<div class="final hidden" id="p4">
+  <p id="finalText"></p>
 </div>
 
-<!-- PAGE 5 : FINAL -->
-<div class="card hidden" id="pageFinal">
-  <h1>❤️❤️❤️</h1>
-  <p style="font-size:18px">
-    Je t’aime.<br>
-    Tu fais mon bonheur ❤️
-  </p>
-</div>
-
-<!-- AUDIO (tu dois fournir le fichier) -->
-<audio id="loveSong" preload="auto">
-  <<source src="/Users/theo/Downloads/Lovers Rock.mp3" type="audio/mpeg"> -->
+<audio id="song">
+  <source src="LoversRock.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-/* ---------- RÉFÉRENCES ---------- */
-const envelopeBtn   = document.getElementById("envelopeBtn");
-const goQuestionBtn = document.getElementById("goQuestionBtn");
-const yesBtn        = document.getElementById("yesBtn");
-const noBtn         = document.getElementById("noBtn");
+const pages=[p0,p1,p2,p3,p4]
+function show(i){
+  pages.forEach(p=>p.classList.add('hidden'))
+  pages[i].classList.remove('hidden')
+}
 
-const pages = {
-  envelope: pageEnvelope,
-  letter: pageLetter,
-  question: pageQuestion,
-  alert: pageAlert,
-  hack: pageHack,
-  final: pageFinal
-};
+open.onclick=()=>show(1)
+toVideo.onclick=()=>{
+  show(2)
+  vid.muted=false
+  vid.play().catch(()=>{})
+}
+toQuestion.onclick=()=>show(3)
 
-const wordText = document.getElementById("wordText");
-const bar = document.getElementById("progressBar");
-const song = document.getElementById("loveSong");
+const messages=[
+  'Réfléchis…',
+  'Prends ton temps…',
+  'Je suis là…',
+  'Encore un peu…',
+  'Presque…'
+]
+let step=0
 
-/* ---------- TEXTE DU BOUTON OUI ---------- */
-const words = [
-  "Réfléchis…",
-  "Vraiment ?",
-  "Allez, essaye encore 😏",
-  "Tu vas craquer…",
-  "Sérieusement ? 😳"
-];
-
-let clickCount = 0;
-let scale = 1;
-
-/* ---------- UTILITAIRE VIBRATION (safe iOS) ---------- */
-function vibrate(pattern){
-  if ("vibrate" in navigator) {
-    navigator.vibrate(pattern);
+yes.onclick=()=>{
+  txt.textContent=messages[step] || ''
+  step++
+  if(step>=messages.length){
+    vid.pause()
+    song.play().catch(()=>{})
+    show(4)
+    const msg=\"Je t'aime plus que tout au monde.\"
+    let i=0
+    finalText.textContent=''
+    const t=setInterval(()=>{
+      finalText.textContent+=msg[i]
+      i++
+      if(i>=msg.length)clearInterval(t)
+    },70)
   }
 }
 
-/* ---------- ENVELOPPE ---------- */
-envelopeBtn.addEventListener("click", () => {
-  pages.envelope.classList.add("hidden");
-  pages.letter.classList.remove("hidden");
-});
-
-/* ---------- LETTRE → QUESTION ---------- */
-goQuestionBtn.addEventListener("click", () => {
-  pages.letter.classList.add("hidden");
-  pages.question.classList.remove("hidden");
-});
-
-/* ---------- BOUTON NON FUYANT (PC + iPhone) ---------- */
-function moveNo(){
-  const x = Math.random()*160 - 80;
-  const y = Math.random()*100 - 50;
-  noBtn.style.transform = `translate(${x}px, ${y}px)`;
-}
-noBtn.addEventListener("touchstart", moveNo, {passive:true});
-noBtn.addEventListener("mouseover", moveNo);
-noBtn.addEventListener("click", () => alert("T’es sûr ? 😏"));
-
-/* ---------- BOUTON OUI ---------- */
-yesBtn.addEventListener("click", () => {
-  scale += 0.22;
-  yesBtn.style.transform = `scale(${scale})`;
-  wordText.textContent = words[clickCount] || "";
-  clickCount++;
-
-  if (clickCount > words.length) {
-    pages.question.classList.add("hidden");
-    pages.alert.classList.remove("hidden");
-    vibrate([100,50,100]);
-
-    setTimeout(() => {
-      pages.alert.classList.add("hidden");
-      pages.hack.classList.remove("hidden");
-
-      let p = 0;
-      const interval = setInterval(() => {
-        p += 5;
-        bar.style.width = p + "%";
-        vibrate(30);
-
-        if (p >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            pages.hack.classList.add("hidden");
-            pages.final.classList.remove("hidden");
-
-            /* LANCEMENT MUSIQUE (après interaction = OK iOS) */
-            song.volume = 0.8;
-            song.play().catch(()=>{});
-          }, 600);
-        }
-      }, 150);
-    }, 1300);
-  }
-});
+no.onclick=()=>{txt.textContent='😢'}
 </script>
 
 </body>
